@@ -3,383 +3,750 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>夏穫れ！あおぞら直売所</title>
+    <title>極上！夏のあおぞら直売所</title>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary-green: #2e7d32;
-            --light-green: #aed581;
+            --light-green: #81c784;
             --accent-yellow: #fff176;
             --sun-orange: #ff7043;
-            --bg-cream: #faf9f5;
-            --text-dark: #2c3e50;
+            --bg-sand: #fcfbf7;
+            --text-main: #2e3d30;
+            --card-shadow: 0 15px 35px rgba(46, 125, 50, 0.08);
+            --card-shadow-hover: 0 20px 40px rgba(46, 125, 50, 0.18);
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            font-family: 'Zen Maru Gothic', sans-serif;
         }
 
         body {
-            background-color: var(--bg-cream);
-            color: var(--text-dark);
+            background-color: var(--bg-sand);
+            color: var(--text-main);
             overflow-x: hidden;
-            line-height: 1.6;
+            line-height: 1.8;
         }
 
-        /* 夏感満載のヒーローヘッダー */
+        /* --- 1. インパクト抜群！夏満開のパララックスヒーローヘッダー --- */
         header {
-            background: linear-gradient(135deg, #4caf50 0%, #81c784 50%, #fff176 100%);
             position: relative;
-            padding: 80px 20px;
+            height: 90vh;
+            min-height: 550px;
+            background: linear-gradient(135deg, #388e3c 0%, #8bc34a 60%, #fff176 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             text-align: center;
             color: white;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
             overflow: hidden;
+            padding: 20px;
         }
 
-        .header-clouds {
+        /* 太陽のギラギラ演出 */
+        .sun-ray {
             position: absolute;
-            bottom: -10px;
+            top: -10%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,241,118,0.4) 0%, rgba(255,241,118,0) 70%);
+            border-radius: 50%;
+            animation: pulseSun 8s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes pulseSun {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.3); opacity: 0.8; }
+        }
+
+        /* 入道雲をイメージしたなみなみ背景 */
+        .cloud-border {
+            position: absolute;
+            bottom: -5px;
             left: 0;
             width: 100%;
-            height: 50px;
-            background: radial-gradient(circle at 50% 150%, var(--bg-cream) 60%, transparent 60%);
-            background-size: 80px 100px;
+            height: 80px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,0 C150,90 350,90 500,40 C650,-10 850,-10 1000,40 C1150,90 1300,30 1400,0 L1400,120 L0,120 Z' fill='%23fcfbf7'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover;
+            background-repeat: no-repeat;
+            z-index: 2;
+        }
+
+        .hero-container {
+            z-index: 3;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            background: var(--sun-orange);
+            color: white;
+            font-weight: 700;
+            padding: 6px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            box-shadow: 0 5px 15px rgba(255,112,67,0.4);
+            animation: bounceBadge 2s infinite ease-in-out;
+        }
+
+        @keyframes bounceBadge {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
         }
 
         .hero-title {
-            font-size: 3rem;
-            margin-bottom: 10px;
-            transform: translateY(50px);
+            font-size: clamp(2.2rem, 7vw, 4.5rem);
+            font-weight: 900;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.25);
+            line-height: 1.2;
+            margin-bottom: 15px;
             opacity: 0;
-            transition: all 1s ease-out;
+            transform: translateY(40px);
+            animation: fadeInUp 1s cubic-bezier(0.19, 1, 0.22, 1) 0.3s forwards;
         }
 
         .hero-subtitle {
-            font-size: 1.2rem;
+            font-size: clamp(1.1rem, 3vw, 1.6rem);
+            font-weight: 700;
             background: rgba(0, 0, 0, 0.15);
             display: inline-block;
-            padding: 5px 20px;
-            border-radius: 20px;
-            transform: translateY(30px);
+            padding: 8px 24px;
+            border-radius: 50px;
+            backdrop-filter: blur(4px);
             opacity: 0;
-            transition: all 1s ease-out 0.3s;
+            transform: translateY(30px);
+            animation: fadeInUp 1s cubic-bezier(0.19, 1, 0.22, 1) 0.6s forwards;
         }
 
-        /* メインコンテンツ枠 */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- 2. メインレイアウト --- */
         main {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 0 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            color: var(--primary-green);
+            font-weight: 900;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            display: block;
+            margin-bottom: 10px;
         }
 
         .section-title {
-            text-align: center;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 900;
             color: var(--primary-green);
-            font-size: 2rem;
-            margin-bottom: 30px;
             position: relative;
-            padding-bottom: 10px;
+            display: inline-block;
+            padding-bottom: 15px;
         }
 
         .section-title::after {
             content: '';
             position: absolute;
             bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60px;
-            height: 4px;
-            background-color: var(--sun-orange);
-            border-radius: 2px;
+            left: 20%;
+            width: 60%;
+            height: 6px;
+            background: var(--sun-orange);
+            border-radius: 10px;
         }
 
-        /* 野菜カードのグリッド */
+        /* --- 3. ダイナミックな3D野菜カードグリッド --- */
         .veggie-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            margin-bottom: 60px;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-bottom: 100px;
         }
 
         .veggie-card {
             background: white;
-            border-radius: 16px;
+            border-radius: 28px;
             overflow: hidden;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
-            border: 3px solid transparent;
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-            cursor: pointer;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.6s ease;
             position: relative;
+            border: 2px solid rgba(129, 199, 132, 0.15);
+            display: flex;
+            flex-direction: column;
+            transform: translateY(80px);
+            opacity: 0;
         }
 
-        .veggie-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 15px 30px rgba(46, 125, 50, 0.15);
+        /* JavaScriptでスクロール連動表示 */
+        .veggie-card.visible {
+            transform: translateY(0);
+            opacity: 1;
         }
 
-        .card-tomato:hover { border-color: #ff5252; }
-        .card-pieman:hover { border-color: #4caf50; }
-        .card-nasu:hover { border-color: #7e57c2; }
+        /* 3Dホバー傾斜効果用のラッパー */
+        .veggie-card-inner {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
 
-        .veggie-image-area {
-            height: 180px;
+        /* 野菜ごとのキャラクターエリア */
+        .veggie-visual {
+            height: 240px;
+            position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 5rem;
-            position: relative;
-            background: #f1f8e9;
-            transition: background 0.3s;
+            font-size: 7.5rem;
+            overflow: hidden;
+            transition: background 0.4s ease;
         }
-        
-        .card-tomato .veggie-image-area { background: #ffebee; }
-        .card-pieman .veggie-image-area { background: #e8f5e9; }
-        .card-nasu .veggie-image-area { background: #f3e5f5; }
 
-        .veggie-badge {
+        .visual-tomato { background: radial-gradient(circle, #ffeaeb 0%, #ffcdd2 100%); }
+        .visual-pieman { background: radial-gradient(circle, #e8f5e9 0%, #c8e6c9 100%); }
+        .visual-nasu   { background: radial-gradient(circle, #f3e5f5 0%, #e1bee7 100%); }
+        .visual-shiso  { background: radial-gradient(circle, #f1f8e9 0%, #dcedc8 100%); }
+        .visual-jaga   { background: radial-gradient(circle, #fffde7 0%, #fff9c4 100%); }
+
+        /* はじけるようなバッジスタンプ */
+        .veggie-stamp {
             position: absolute;
-            top: 15px;
-            left: 15px;
+            top: 20px;
+            left: 20px;
             background: var(--sun-orange);
             color: white;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: bold;
+            font-weight: 900;
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(255,112,67,0.3);
+            transform: rotate(-8deg);
+            letter-spacing: 1px;
+            z-index: 2;
         }
 
-        .veggie-info {
-            padding: 20px;
+        .emoji-container {
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-block;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+            user-select: none;
         }
 
-        .veggie-name {
-            font-size: 1.4rem;
-            color: var(--primary-green);
-            margin-bottom: 8px;
+        .veggie-card:hover .emoji-container {
+            transform: scale(1.35) rotate(15deg);
+        }
+
+        /* 水しぶき・太陽の光の輪エフェクト */
+        .splash-effect {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .veggie-card:hover .splash-effect {
+            opacity: 0.4;
+        }
+
+        /* 説明文エリア */
+        .veggie-content {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .veggie-meta {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .veggie-name {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--primary-green);
         }
 
         .veggie-price {
-            font-size: 1.2rem;
-            font-weight: bold;
+            font-size: 1.5rem;
+            font-weight: 900;
             color: var(--sun-orange);
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
         }
 
-        .veggie-desc {
-            font-size: 0.95rem;
-            color: #555;
-            margin-bottom: 15px;
+        .veggie-price small {
+            font-size: 0.85rem;
+            color: #777;
+            font-weight: 500;
         }
 
-        /* コメント機能セクション */
+        .veggie-text {
+            font-size: 0.98rem;
+            color: #4e5d4f;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+
+        /* レシピ紹介コーナー */
+        .recipe-tip {
+            background: #f1f8e9;
+            border-left: 4px solid var(--primary-green);
+            padding: 12px 16px;
+            border-radius: 0 16px 16px 0;
+            font-size: 0.88rem;
+            color: #3f6041;
+            margin-bottom: 24px;
+            font-weight: 700;
+        }
+
+        /* インタラクティブな買いたくなるカートボタン */
+        .order-btn {
+            background: linear-gradient(135deg, var(--primary-green) 0%, #43a047 100%);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(46, 125, 50, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .order-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transition: all 0.6s ease;
+        }
+
+        .veggie-card:hover .order-btn::before {
+            left: 100%;
+        }
+
+        .order-btn:hover {
+            transform: scale(1.04);
+            box-shadow: 0 12px 25px rgba(46, 125, 50, 0.35);
+        }
+
+        .order-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* --- 4. 直売所ひろば（コメント）エリア --- */
         .comment-section {
             background: white;
-            border-radius: 16px;
-            padding: 30px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            border-radius: 36px;
+            padding: 45px;
+            box-shadow: var(--card-shadow);
+            border: 2px solid rgba(129, 199, 132, 0.15);
+            position: relative;
         }
 
         .comment-form {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin-bottom: 40px;
+            display: grid;
+            gap: 20px;
+            margin-bottom: 50px;
         }
 
-        .form-group input, .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr 2fr;
+            }
+        }
+
+        .form-control {
+            background: #f8faf7;
+            border: 2px solid #e0ebd9;
+            border-radius: 18px;
+            padding: 16px 20px;
             font-size: 1rem;
-            transition: border-color 0.3s;
             outline: none;
+            transition: all 0.3s ease;
+            color: var(--text-main);
+            font-weight: 500;
         }
 
-        .form-group input:focus, .form-group textarea:focus {
+        .form-control:focus {
             border-color: var(--primary-green);
+            background: white;
+            box-shadow: 0 0 12px rgba(46, 125, 50, 0.12);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
         }
 
         .submit-btn {
-            background: var(--primary-green);
+            background: linear-gradient(135deg, var(--sun-orange) 0%, #f4511e 100%);
             color: white;
             border: none;
-            padding: 12px 24px;
-            font-size: 1rem;
-            font-weight: bold;
-            border-radius: 8px;
+            border-radius: 50px;
+            padding: 16px 40px;
+            font-size: 1.15rem;
+            font-weight: 900;
             cursor: pointer;
-            transition: background 0.3s, transform 0.1s;
-            align-self: flex-start;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 25px rgba(255,112,67,0.3);
+            justify-self: center;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .submit-btn:hover {
-            background: #1b5e20;
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 12px 30px rgba(255,112,67,0.45);
         }
 
         .submit-btn:active {
-            transform: scale(0.98);
+            transform: scale(0.97);
         }
 
+        /* コメント一覧 */
         .comment-list {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 20px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        /* スクロールバーの装飾 */
+        .comment-list::-webkit-scrollbar {
+            width: 8px;
+        }
+        .comment-list::-webkit-scrollbar-track {
+            background: #f1f8e9;
+            border-radius: 10px;
+        }
+        .comment-list::-webkit-scrollbar-thumb {
+            background: var(--light-green);
+            border-radius: 10px;
         }
 
         .comment-card {
-            background: #f9fbe7;
-            border-left: 5px solid var(--light-green);
-            padding: 15px 20px;
-            border-radius: 0 8px 8px 0;
-            animation: fadeIn 0.5s ease-out forwards;
+            background: #fcfcfc;
+            border: 1px solid #e8f0e3;
+            border-left: 6px solid var(--primary-green);
+            padding: 24px;
+            border-radius: 0 24px 24px 24px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+            animation: popInCard 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.1) forwards;
+        }
+
+        @keyframes popInCard {
+            from { opacity: 0; transform: scale(0.95) translateY(15px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
         }
 
         .comment-header {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 6px;
-            font-size: 0.85rem;
-            color: #666;
+            align-items: center;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #e2ebd8;
+            padding-bottom: 8px;
         }
 
-        .comment-name {
-            font-weight: bold;
+        .comment-author {
+            font-weight: 700;
             color: var(--primary-green);
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
-        .comment-text {
+        .comment-date {
+            font-size: 0.85rem;
+            color: #889988;
+        }
+
+        .comment-content {
             font-size: 1rem;
+            color: #3f4e40;
             white-space: pre-wrap;
-            word-break: break-all;
+            line-height: 1.7;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        footer {
+        /* 空コメントプレースホルダー */
+        .empty-comment {
             text-align: center;
-            padding: 40px 20px;
+            padding: 40px;
+            color: #8fa08f;
+            font-size: 1.05rem;
+        }
+
+        /* --- 5. 弾けるクラッカーエフェクト --- */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: red;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 999;
+        }
+
+        /* --- 6. フッター --- */
+        footer {
             background: var(--primary-green);
             color: white;
-            margin-top: 60px;
-            font-size: 0.9rem;
+            text-align: center;
+            padding: 60px 20px;
+            margin-top: 100px;
+            position: relative;
         }
 
-        @media (max-width: 600px) {
-            .hero-title { font-size: 2.2rem; }
-            .veggie-grid { grid-template-columns: 1fr; }
+        footer p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* レスポンシブ調整 */
+        @media (max-width: 768px) {
+            header { height: 75vh; }
+            main { padding: 40px 16px; }
+            .comment-section { padding: 25px; }
         }
     </style>
 </head>
 <body>
 
+    <!-- ヒーローエリア -->
     <header>
-        <h1 class="hero-title" id="heroTitle">太陽の恵み・みずみずしさをその日に！</h1>
-        <p class="hero-subtitle" id="heroSubtitle">🌻 夏のあおぞら直売所へようこそ 🌻</p>
-        <div class="header-clouds"></div>
+        <div class="sun-ray"></div>
+        <div class="hero-container">
+            <span class="hero-badge">あさ5時収穫！鮮度100%</span>
+            <h1 class="hero-title">夏のあおぞら直売所</h1>
+            <p class="hero-subtitle">畑の感動をそのまま、あなたのご家庭にお届けします🌻</p>
+        </div>
+        <div class="cloud-border"></div>
     </header>
 
     <main>
-        <section>
-            <h2 class="section-title">本日のあさ採れ野菜</h2>
-            <div class="veggie-grid">
+        <!-- 野菜一覧セクション -->
+        <section style="margin-bottom: 120px;">
+            <div class="section-header">
+                <span class="section-tag">SUMMER VEGETABLES</span>
+                <h2 class="section-title">本日穫れたて！太陽の野菜たち</h2>
+            </div>
+
+            <div class="veggie-grid" id="veggieGrid">
                 
-                <div class="veggie-card card-tomato">
-                    <div class="veggie-image-area">
-                        🍅
-                        <span class="veggie-badge">超完熟！</span>
-                    </div>
-                    <div class="veggie-info">
-                        <div class="veggie-name">
-                            <span>真っ赤なトマト</span>
-                            <span class="veggie-price">¥250 <small>(税込)</small></span>
+                <!-- トマト -->
+                <div class="veggie-card">
+                    <div class="veggie-card-inner">
+                        <div class="veggie-visual visual-tomato">
+                            <div class="splash-effect"></div>
+                            <span class="veggie-stamp">濃厚フルーティー！</span>
+                            <span class="emoji-container">🍅</span>
                         </div>
-                        <p class="veggie-desc">畑でギリギリまで太陽を浴びて真っ赤に実った完熟トマト！ガブッとかじると、お口いっぱいに濃厚な甘みと爽やかな酸味がジュワ〜ッと広がります！</p>
+                        <div class="veggie-content">
+                            <div class="veggie-meta">
+                                <h3 class="veggie-name">真っ赤な極上トマト</h3>
+                                <span class="veggie-price">¥250 <small>/ 1パック</small></span>
+                            </div>
+                            <p class="veggie-text">畑のトマトの木の上でギリギリまで太陽の光を浴びせて完熟させました！ガブッとかじると、お口いっぱいにコク深い甘みと爽快なジュースがぶわ〜っと弾けます！</p>
+                            <div class="recipe-tip">💡 冷蔵庫でキンキンに冷やして、手摘み塩だけでいくのが最高のごちそう！</div>
+                            <button class="order-btn" onclick="celebrate(event, '🍅 カートに入れました！')">
+                                🛒 買い物かごに入れる
+                            </button>
+                        </div>
                     </div>
                 </div>
 
-                <div class="veggie-card card-pieman">
-                    <div class="veggie-image-area">
-                        🫑
-                        <span class="veggie-badge">肉厚シャキッ！</span>
-                    </div>
-                    <div class="veggie-info">
-                        <div class="veggie-name">
-                            <span>パリパリピーマン</span>
-                            <span class="veggie-price">¥180 <small>(税込)</small></span>
+                <!-- ピーマン -->
+                <div class="veggie-card">
+                    <div class="veggie-card-inner">
+                        <div class="veggie-visual visual-pieman">
+                            <div class="splash-effect"></div>
+                            <span class="veggie-stamp">パリッと弾ける食感！</span>
+                            <span class="emoji-container">🫑</span>
                         </div>
-                        <p class="veggie-desc">ツヤツヤで肉厚！独特の苦味が少なく、驚くほどシャキシャキでジューシーです。油炒めはもちろん、生のまま丸かじりや冷やしピーマンにも最高！</p>
+                        <div class="veggie-content">
+                            <div class="veggie-meta">
+                                <h3 class="veggie-name">パリパリ肉厚ピーマン</h3>
+                                <span class="veggie-price">¥180 <small>/ 5個入</small></span>
+                            </div>
+                            <p class="veggie-text">えっ、これがピーマン！？と驚くほど肉厚で、まるでパプリカのようにみずみずしい逸品。独特の苦味がほとんどないので、野菜嫌いのお子様も笑顔に！</p>
+                            <div class="recipe-tip">💡 縦半分に切って氷水に3時間さらすと、さらにパリパリ感がUP！生のまま味噌をつけて！</div>
+                            <button class="order-btn" onclick="celebrate(event, '🫑 カートに入れました！')">
+                                🛒 買い物かごに入れる
+                            </button>
+                        </div>
                     </div>
                 </div>
 
-                <div class="veggie-card card-nasu">
-                    <div class="veggie-image-area">
-                        🍆
-                        <span class="veggie-badge">とろける旨さ！</span>
-                    </div>
-                    <div class="veggie-info">
-                        <div class="veggie-name">
-                            <span>ツヤツヤ長ナス</span>
-                            <span class="veggie-price">¥200 <small>(税込)</small></span>
+                <!-- ナス -->
+                <div class="veggie-card">
+                    <div class="veggie-card-inner">
+                        <div class="veggie-visual visual-nasu">
+                            <div class="splash-effect"></div>
+                            <span class="veggie-stamp">とろっとろに変身！</span>
+                            <span class="emoji-container">🍆</span>
                         </div>
-                        <p class="veggie-desc">綺麗な紫色に輝く夏の主役！火を通すと中身がびっくりするほど「とろっとろ」に変身します。夏の麻婆茄子や、焼きナスにして生姜醤油でどうぞ！</p>
+                        <div class="veggie-content">
+                            <div class="veggie-meta">
+                                <h3 class="veggie-name">ツヤツヤ水なす</h3>
+                                <span class="veggie-price">¥200 <small>/ 3本入</small></span>
+                            </div>
+                            <p class="veggie-text">艶やかな紫色に輝く美しいなす。油を吸うと「とろ〜り」バターのような極上の食感に。朝霧を浴びて育ったから、アクが少なくてとっても上品です。</p>
+                            <div class="recipe-tip">💡 厚めの輪切りにして多めの油でソテー、めんつゆと生姜をジュワッとかけるだけで絶品！</div>
+                            <button class="order-btn" onclick="celebrate(event, '🍆 カートに入れました！')">
+                                🛒 買い物かごに入れる
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- シソ -->
+                <div class="veggie-card">
+                    <div class="veggie-card-inner">
+                        <div class="veggie-visual visual-shiso">
+                            <div class="splash-effect"></div>
+                            <span class="veggie-stamp">極上の和ハーブ！</span>
+                            <span class="emoji-container">🍃</span>
+                        </div>
+                        <div class="veggie-content">
+                            <div class="veggie-meta">
+                                <h3 class="veggie-name">極香(きわみか)大葉シソ</h3>
+                                <span class="veggie-price">¥100 <small>/ 20枚入</small></span>
+                            </div>
+                            <p class="veggie-text">袋を開けた瞬間に、夏の涼を五感で感じる圧倒的な爽快香！直売所直送だからこその「ピンッ」と張った葉先のシャキシャキ感は、一瞬で料理を引き立てます！</p>
+                            <div class="recipe-tip">💡 醤油、ごま油、にんにく少々に一晩漬け込んで作る「無限漬け」はお米泥棒確定です！</div>
+                            <button class="order-btn" onclick="celebrate(event, '🍃 カートに入れました！')">
+                                🛒 買い物かごに入れる
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ジャガイモ -->
+                <div class="veggie-card">
+                    <div class="veggie-card-inner">
+                        <div class="veggie-visual visual-jaga">
+                            <div class="splash-effect"></div>
+                            <span class="veggie-stamp">ホクホク掘りたて！</span>
+                            <span class="emoji-container">🥔</span>
+                        </div>
+                        <div class="veggie-content">
+                            <div class="veggie-meta">
+                                <h3 class="veggie-name">黄金 新じゃがいも</h3>
+                                <span class="veggie-price">¥280 <small>/ 1袋</small></span>
+                            </div>
+                            <p class="veggie-text">初夏に収穫したての新鮮なじゃがいも！皮がめちゃくちゃ薄いので剥かずにそのまま丸ごと食べられます。お口の中でホクホクと崩れる時の大地の甘みを楽しんで！</p>
+                            <div class="recipe-tip">💡 良く洗って皮のまま半分に切り、バターをのせてレンジでチンするだけで感動じゃがバター！</div>
+                            <button class="order-btn" onclick="celebrate(event, '🥔 カートに入れました！')">
+                                🛒 買い物かごに入れる
+                            </button>
+                        </div>
                     </div>
                 </div>
 
             </div>
         </section>
 
+        <!-- コミュニティ（コメント）セクション -->
         <section class="comment-section">
-            <h2 class="section-title">直売所ひろば（美味しかった声）</h2>
-            
+            <div class="section-header" style="margin-bottom: 40px;">
+                <span class="section-tag">COMMUNITY BOARD</span>
+                <h2 class="section-title">直売所ひろば（美味しかった声）</h2>
+            </div>
+
             <form class="comment-form" id="commentForm">
-                <div class="form-group">
-                    <input type="text" id="nameInput" placeholder="お名前 または ニックネーム" required maxlength="20">
+                <div class="form-row">
+                    <input type="text" id="nameInput" class="form-control" placeholder="お名前 または ニックネーム" required maxlength="20">
+                    <textarea id="textInput" class="form-control" placeholder="「トマトが甘くて感動しました！」「大葉の無限漬け作ってみたよ」など、あなたの声を届けてね🌻" required maxlength="250"></textarea>
                 </div>
-                <div class="form-group">
-                    <textarea id="textInput" placeholder="「トマトが甘かった！」「おすすめの食べ方」など自由に書いてね！" rows="4" required maxlength="200"></textarea>
-                </div>
-                <button type="submit" class="submit-btn" id="submitBtn">声を届ける！</button>
+                <button type="submit" class="submit-btn" id="submitBtn">
+                     声をみんなに届ける！
+                </button>
             </form>
 
             <div class="comment-list" id="commentList">
-                </div>
+                <!-- ここにFirebaseから取得したコメントが追加されます -->
+            </div>
         </section>
     </main>
 
     <footer>
-        <p>© 2026 夏のあおぞら直売所 All Rights Reserved.</p>
+        <p>© 2026 夏のあおぞら直売所 | 太陽のめぐみをそのまま食卓へ</p>
     </footer>
 
+    <!-- Firebase JS SDK v10 (CDNからType moduleで読み込み) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getFirestore, collection, addDoc, getDocs, orderBy, query, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         // -------------------------------------------------------------
-        // 【ここに自分のconfigを貼る】
+    　　const firebaseConfig = {
+ 　　　　　 apiKey: "AIzaSyAdZeKswJ-PuGfHWSTy-eY4MF7Y7pPJjs0",
+  　　　　　authDomain: "sanchoku-476ee.firebaseapp.com",
+  　　　　　projectId: "sanchoku-476ee",
+  　　　　　storageBucket: "sanchoku-476ee.firebasestorage.app",
+  　　　　　messagingSenderId: "925102745836",
+  　　　　　appId: "1:925102745836:web:b9c65625f03e7438001dc9"
+　　　　　};
         // -------------------------------------------------------------
-        const firebaseConfig = {
-            apiKey: "YOUR_API_KEY",
-            authDomain: "YOUR_AUTH_DOMAIN",
-            projectId: "YOUR_PROJECT_ID",
-            storageBucket: "YOUR_STORAGE_BUCKET",
-            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-            appId: "YOUR_APP_ID"
-        };
-
         // Firebase初期化
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+        let db = null;
+        try {
+            if (firebaseConfig.apiKey !== "YOUR_API_KEY") {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+            }
+        } catch (e) {
+            console.error("Firebase初期化エラー:", e);
+        }
 
-        // DOM要素の取得
         const commentForm = document.getElementById('commentForm');
         const nameInput = document.getElementById('nameInput');
         const textInput = document.getElementById('textInput');
@@ -388,19 +755,29 @@
 
         // コメント一覧を読み込んで表示する関数
         async function loadComments() {
+            if (!db) {
+                showConfigPlaceholder();
+                return;
+            }
             try {
-                commentList.innerHTML = ''; // 一旦クリア
+                commentList.innerHTML = ''; 
                 
                 // クエリの作成: 作成日時の降順(新しい順)
                 const q = query(collection(db, "comments"), orderBy("createdAt", "desc"));
                 const querySnapshot = await getDocs(q);
                 
+                if (querySnapshot.empty) {
+                    commentList.innerHTML = '<div class="empty-comment">まだコメントはありません。最初の感想を投稿してみませんか？🌻</div>';
+                    return;
+                }
+
                 querySnapshot.forEach((doc) => {
                     const data = doc.data();
                     createCommentElement(data.name, data.text, data.createdAt);
                 });
             } catch (error) {
                 console.error("Error loading comments: ", error);
+                commentList.innerHTML = '<div class="empty-comment" style="color:red;">データの読み込みに失敗しました。ルールの公開設定やConfigを確認してください。</div>';
             }
         }
 
@@ -413,13 +790,14 @@
             header.className = 'comment-header';
 
             const nameSpan = document.createElement('span');
-            nameSpan.className = 'comment-name';
-            nameSpan.textContent = name; // textContentで安全に出力
+            nameSpan.className = 'comment-author';
+            nameSpan.textContent = `👤 ${name}`; // textContentで安全に出力
 
             const dateSpan = document.createElement('span');
+            dateSpan.className = 'comment-date';
             if(timestamp) {
                 const date = timestamp.toDate();
-                dateSpan.textContent = `${date.getMonth()+1}/${date.getDate()} ${date.getHours()}:${String(date.getMinutes()).padStart(2, '0')}`;
+                dateSpan.textContent = `${date.getFullYear()}/${date.getMonth()+1}/${date.getDate()} ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
             } else {
                 dateSpan.textContent = 'たった今';
             }
@@ -428,7 +806,7 @@
             header.appendChild(dateSpan);
 
             const textP = document.createElement('p');
-            textP.className = 'comment-text';
+            textP.className = 'comment-content';
             textP.textContent = text; // textContentで安全に出力
 
             card.appendChild(header);
@@ -437,17 +815,33 @@
             commentList.appendChild(card);
         }
 
+        // プレースホルダー表示
+        function showConfigPlaceholder() {
+            commentList.innerHTML = `
+                <div class="empty-comment" style="border: 2px dashed var(--light-green); border-radius:20px; padding:30px; background:#fffdeb;">
+                    <p style="font-weight:700; color:var(--primary-green); margin-bottom:10px;">💡 現在プレビューモードです</p>
+                    <p style="font-size:0.9rem;">HTMLファイルのコード内にある <code>firebaseConfig</code> をご自身のものに書き換えて、Firestore Databaseを作ると実際にコメント投稿ができるようになります！</p>
+                </div>
+            `;
+        }
+
         // コメント送信処理
         commentForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             
+            if (!db) {
+                alert("Firebaseの設定（Config）が完了していません。設定ファイルを書き換えてお使いください。");
+                return;
+            }
+
             const name = nameInput.value.trim();
             const text = textInput.value.trim();
 
             if (!name || !text) return;
 
             submitBtn.disabled = true;
-            submitBtn.textContent = "送信中...";
+            const originalBtnText = submitBtn.textContent;
+            submitBtn.textContent = "畑から届けています...";
 
             try {
                 // Firestoreへ保存
@@ -463,51 +857,148 @@
 
                 // 再読み込みして最新化
                 await loadComments();
+                
+                // お祝いエフェクト（ボタン位置からクラッカー）
+                celebrate({ clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 }, '🌟 コメントが届きました！');
+
             } catch (error) {
                 console.error("Error adding comment: ", error);
-                alert("コメントの送信に失敗しました。configが正しいか確認してください。");
+                alert("送信に失敗しました。Firestoreの「ルール」がテストモード（誰でも読み書き可能）になっているかご確認ください。");
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.textContent = "声を届ける！";
+                submitBtn.textContent = originalBtnText;
             }
         });
 
-        // 初期読み込みを実行
-        // ※ configが未設定の場合はエラーになるためキャッチさせておく
-        if(firebaseConfig.apiKey !== "YOUR_API_KEY") {
-            loadComments();
-        } else {
-            commentList.innerHTML = '<p style="text-align:center; color:#999; padding:20px;">Firebaseのconfigを設定すると、ここにコメント機能が連動します！</p>';
-        }
+        // 起動処理
+        loadComments();
     </script>
 
+    <!-- JavaScriptによる「インパクトのある動き」 -->
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // 1. ページ読み込み時にヘッダータイトルをふわっと浮かび上がらせる
-            setTimeout(() => {
-                const title = document.getElementById('heroTitle');
-                const subtitle = document.getElementById('heroSubtitle');
-                title.style.opacity = '1';
-                title.style.transform = 'translateY(0)';
-                subtitle.style.opacity = '1';
-                subtitle.style.transform = 'translateY(0)';
-            }, 200);
+        // 1. スクロール時に野菜カードがふわっと下から浮かび上がる演出（時間差つき）
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
 
-            // 2. 野菜カードにインタラクティブな弾む(ぽよん)アニメーションを追加
-            const cards = document.querySelectorAll('.veggie-card');
-            cards.forEach(card => {
-                card.addEventListener('mouseenter', () => {
-                    const emoji = card.querySelector('.veggie-image-area');
-                    emoji.style.transform = 'scale(1.3) rotate(10deg)';
-                    emoji.style.transition = 'transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
-                });
+        const cardObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    cardObserver.unobserve(entry.target); // 一度表示されたら監視をやめる
+                }
+            });
+        }, observerOptions);
 
-                card.addEventListener('mouseleave', () => {
-                    const emoji = card.querySelector('.veggie-image-area');
-                    emoji.style.transform = 'scale(1) rotate(0deg)';
-                });
+        document.querySelectorAll('.veggie-card').forEach((card, index) => {
+            // 時間差でふわっと表示するようにdelayを設定
+            card.style.transitionDelay = `${index * 0.1}s`;
+            cardObserver.observe(card);
+        });
+
+        // 2. マウスの動きに連動して3D傾斜する効果 (ジャイロ/3Dカード)
+        document.querySelectorAll('.veggie-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left; // マウスのx座標
+                const y = e.clientY - rect.top;  // マウスのy座標
+                
+                const cardWidth = rect.width;
+                const cardHeight = rect.height;
+                
+                // 中心からどれくらい離れているか (-0.5 〜 0.5)
+                const rotateX = -((y / cardHeight) - 0.5) * 15; // 上下傾斜
+                const rotateY = ((x / cardWidth) - 0.5) * 15;  // 左右傾斜
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)`;
             });
         });
+
+        // 3. インタラクティブなクラッカー＆カート追加アニメーション
+        function celebrate(e, message) {
+            // クラッカー吹雪エフェクト
+            const colors = ['#4caf50', '#8bc34a', '#ffeb3b', '#ff7043', '#e53935', '#29b6f6'];
+            const startX = e.clientX || window.innerWidth / 2;
+            const startY = e.clientY || window.innerHeight / 2;
+
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = `${startX}px`;
+                confetti.style.top = `${startY}px`;
+                confetti.style.width = `${Math.random() * 8 + 6}px`;
+                confetti.style.height = confetti.style.width;
+                confetti.style.opacity = '1';
+                confetti.style.position = 'fixed';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0%';
+                
+                document.body.appendChild(confetti);
+
+                // 各破片の飛んでいく角度とスピード
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 8 + 4;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity;
+                
+                let currentX = startX;
+                let currentY = startY;
+                let currentOpacity = 1;
+                let gravity = 0.2;
+
+                function update() {
+                    currentX += vx;
+                    currentY += vy + gravity;
+                    currentOpacity -= 0.02;
+                    confetti.style.left = `${currentX}px`;
+                    confetti.style.top = `${currentY}px`;
+                    confetti.style.opacity = currentOpacity;
+
+                    if (currentOpacity > 0) {
+                        requestAnimationFrame(update);
+                    } else {
+                        confetti.remove();
+                    }
+                }
+                requestAnimationFrame(update);
+            }
+
+            // フローティングトーストメッセージ
+            const toast = document.createElement('div');
+            toast.textContent = message;
+            toast.style.position = 'fixed';
+            toast.style.bottom = '30px';
+            toast.style.left = '50%';
+            toast.style.transform = 'translateX(-50%) translateY(20px)';
+            toast.style.background = 'rgba(46, 125, 50, 0.95)';
+            toast.style.color = 'white';
+            toast.style.padding = '12px 24px';
+            toast.style.borderRadius = '30px';
+            toast.style.boxShadow = '0 10px 25px rgba(0,0,0,0.2)';
+            toast.style.fontWeight = '900';
+            toast.style.zIndex = '1000';
+            toast.style.opacity = '0';
+            toast.style.transition = 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '1';
+                toast.style.transform = 'translateX(-50%) translateY(0)';
+            }, 50);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-50%) translateY(-20px)';
+                setTimeout(() => toast.remove(), 400);
+            }, 2500);
+        }
     </script>
 </body>
 </html>
